@@ -35,6 +35,8 @@ def invoices(path):
         if not isinstance(row, dict) or None in row:
             raise ValueError(f"Запись {index}: неверная структура")
         fields = {k.strip().lower().replace(" ", "_"): v for k, v in row.items()}
+        if fields.get("customer_name"):
+            fields["customer"] = fields["customer_name"]
         key = fields.get("invoice_id", fields.get("invoiceid"))
         if key is None or not str(key).strip():
             raise ValueError(f"Запись {index}: нет invoice_id")
@@ -46,6 +48,7 @@ def invoices(path):
                 raise ValueError(f"Чек {key}: разные значения {name}")
             if not invoice.get(name):
                 invoice[name] = fields.get(name) or ""
+        invoice["customer_name"] = invoice["customer"] or "Не указан"
         lines = fields.get("items", [fields])
         if not isinstance(lines, list) or not lines:
             raise ValueError(f"Чек {key}: нет позиций")

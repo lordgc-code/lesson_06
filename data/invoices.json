@@ -1,0 +1,42 @@
+[
+  {
+    "invoice_id": "1006",
+    "customer_name": "Лев Орлов",
+    "date": "15.06.2026",
+    "product": "Кисть для акварели",
+    "qty": 2,
+    "price": 315.5
+  },
+  {
+    "invoice_id": "1007",
+    "customer_name": "Алёна Крылова",
+    "date": "16.06.2026",
+    "product": "Набор пастели",
+    "qty": 1,
+    "price": 1480
+  },
+  {
+    "invoice_id": "1008",
+    "customer_name": "Павел Власов",
+    "date": "17.06.2026",
+    "product": "Бумага для графики",
+    "qty": 3,
+    "price": 420
+  },
+  {
+    "invoice_id": "1009",
+    "customer_name": "Вера Андреева",
+    "date": "18.06.2026",
+    "product": "Тетрадь на пружине",
+    "qty": 5,
+    "price": 89.9
+  },
+  {
+    "invoice_id": "1010",
+    "customer_name": "Фёдор Иванов",
+    "date": "19.06.2026",
+    "product": "Пенал из ткани",
+    "qty": 2,
+    "price": 650
+  }
+]

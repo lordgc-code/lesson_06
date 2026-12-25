@@ -56,3 +56,11 @@ JSON принимает один объект, список объектов и�
 
 Windows — `.\.venv\Scripts\python.exe -m unittest -v`.
 macOS — `.venv/bin/python -m unittest -v` с путями библиотек из start.command.
+
+## Товарный чек
+
+Выберите invoices.csv (чеки 1001–1005) или invoices.json (1006–1010),
+затем шаблон invoice.html и ID чека. В каждом файле пять учебных записей.
+Поля — invoice_id, customer_name, date, product, qty, price.
+Для нескольких товаров повторите ID с теми же данными покупателя и датой.
+Итог рассчитывается как сумма стоимости всех позиций.

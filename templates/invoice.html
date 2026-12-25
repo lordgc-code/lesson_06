@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Товарный чек № {{ invoice_id }}</title>
+<style>
+@page { size: 148mm 155mm; margin: 13mm 12mm; }
+body { margin: 0; font: 9pt "DejaVu Sans"; color: #172f49; overflow-wrap: anywhere; }
+header { border-top: 4pt solid #3157ab; padding-top: 10pt; font-weight: bold; color: #3157ab; }
+header time, .total strong { float: right; }
+h1 { margin: 24pt 0 15pt; font-size: 20pt; letter-spacing: -.6pt; }
+small { color: #50627a; font-size: 8pt; }
+p { margin: 4pt 0; }
+table { margin: 22pt 0 0; width: 100%; border-collapse: collapse; table-layout: fixed; }
+th, td { padding: 10pt 5pt; text-align: right; font-size: 8pt; }
+th { background: #eaf0fd; color: #244b94; }
+td { border-bottom: 1px solid #dae1ed; }
+th:first-child, td:first-child { width: 36%; text-align: left; }
+th:nth-child(2) { width: 12%; }
+tr, footer { break-inside: avoid; }
+.total { background: #193868; color: white; margin: 16pt 0 12pt; font-size: 12pt; padding: 12pt; }
+</style>
+</head>
+<body>
+<header><time>{{ date }}</time>{{ seller or "Товары для творчества" }}</header>
+<h1>Товарный чек № {{ invoice_id }}</h1>
+<small>Покупатель</small>
+<p>{{ customer_name }}</p>
+<table>
+  <thead><tr><th>Товар</th><th>Кол-во</th><th>Цена, ₽</th><th>Сумма, ₽</th></tr></thead>
+  <tbody>
+  {% for item in invoice["items"] %}
+    {% set product = item.name %}
+    {% set qty = item.quantity %}
+    {% set price = item.price | money %}
+    <tr>
+      <td>{{ product }}</td><td>{{ qty }}</td>
+      <td>{{ price }}</td><td>{{ item.subtotal | money }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<footer>
+  <div class="total"><strong>{{ total | money }} ₽</strong>Итого</div>
+  <small>Учебный образец · Не является фискальным чеком</small>
+</footer>
+</body>
+</html>
