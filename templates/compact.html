@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8">
+<title>Покупка {{ invoice_id }}</title>
+<style>
+@page{size:105mm 165mm;margin:10mm}
+body{margin:0;font:9pt "DejaVu Sans";color:#252238;overflow-wrap:anywhere}
+header{text-align:center;border-bottom:1.5pt solid #252238;padding-bottom:12pt}
+h1{font-size:15pt;margin:8pt 0}
+b{color:#673ba4}
+small{font-size:8pt;color:#645f77}
+article{break-inside:avoid;border-bottom:1px dashed #bbb4ca;padding:9pt 0;line-height:1.6}
+span{float:right;font-weight:bold}
+footer{break-inside:avoid}
+.total{font-size:12pt;padding:12pt 0;color:#673ba4}
+</style><body>
+<header><b>ЧЕК № {{ invoice_id }}</b>
+<h1>{{ seller or "Покупка" }}</h1>
+<small>{{ date }}{% if customer %} · {{ customer }}{% endif %}</small></header>
+{% for item in invoice["items"] %}
+<article>{{ item.name }}<br>
+<span>{{ item.subtotal | money }} ₽</span>
+<small>{{ item.quantity }} × {{ item.price | money }} ₽</small></article>
+{% endfor %}
+<footer><div class="total"><span>{{ total | money }} ₽</span>Итого</div>
+<small>Образец · Не является фискальным чеком</small></footer>
+</body></html>
